@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dora-Elena Rogozea</title>
+<meta name="description" content="Dora-Elena Rogozea builds websites and mobile apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131f);--ink:light-dark(#15131f,#f4f2ff);--mut:light-dark(#55536a,#aeaac6);--card:light-dark(#ffffff,#211e30);--soft:light-dark(#eef0ff,#1d1a2b);--blue:#3346ff;--red:#ff5a36;--yel:#ffd23f;--mint:#5fd6b4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* nav + logo */
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:14px max(5vw,16px)}
+.logo{text-decoration:none;margin-right:auto;display:flex;align-items:center}
+.logo i{position:relative;width:38px;height:38px;flex:none;display:grid;place-items:center;font:800 20px/1 "Unbounded",sans-serif;font-style:normal;color:#fff;background:var(--blue);border:2px solid #15131f;border-radius:10px;box-shadow:3px 3px 0 #15131f;transform:rotate(-8deg);transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+.logo em{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:2px solid #15131f}
+.logo:hover i{transform:rotate(4deg) scale(1.08)}
+nav a:not(.logo){text-decoration:none;font-weight:500;padding:8px 0}
+nav a:not(.logo):hover{color:var(--blue)}
+
+/* type */
+h1,h2{font-family:"Unbounded",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.2vw,52px)}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+h3{font-size:18px;margin:0;font-weight:700}
+.hello{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.hello h1 span{color:var(--blue)}
+.hello p{margin:0;color:var(--mut);max-width:52ch}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+
+/* playground */
+.play{background:var(--blue);color:#fff}
+.play .lead{margin:0;max-width:56ch;color:#dfe3ff}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:#fff;color:var(--blue)}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px;padding-top:10px}
+.site{position:relative;background:#fff;color:#15131f;border:2px solid #15131f;border-radius:14px;box-shadow:6px 6px 0 #15131f;transform:rotate(var(--r));transition:transform .25s cubic-bezier(.3,1.4,.6,1),box-shadow .25s;display:flex;flex-direction:column}
+.site:hover,.site:focus-within{transform:rotate(0) translateY(-6px);box-shadow:10px 12px 0 #15131f}
+.pin{position:absolute;top:-14px;left:50%;width:64px;height:24px;margin-left:-32px;background:var(--c);opacity:.9;transform:rotate(calc(var(--r) * -3));border-radius:3px}
+.chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:2px solid #15131f}
+.chrome b{width:11px;height:11px;border-radius:50%;border:1.5px solid #15131f}
+.chrome b:nth-child(1){background:var(--red)}
+.chrome b:nth-child(2){background:var(--yel)}
+.chrome b:nth-child(3){background:var(--mint)}
+.chrome span{flex:1;margin-left:8px;font-size:13px;color:#55536a;background:#eef0ff;border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{aspect-ratio:16/10;overflow:hidden;background:#eef0ff;border-bottom:2px solid #15131f}
+.shot svg,.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info p{margin:0;font-size:15px;color:#55536a}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:2px 10px;border-radius:999px;background:#eef0ff}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.go{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-weight:700;text-decoration:none;color:var(--blue);background:none;border:0;padding:0;cursor:pointer}
+.go:hover{text-decoration:underline}
+.soon{border:3px dashed #fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:32px;min-height:320px}
+.soon span{width:64px;height:64px;border-radius:50%;background:var(--yel);color:#15131f;display:grid;place-items:center;font:800 32px "Unbounded",sans-serif;margin-bottom:8px;animation:bob 2.4s ease-in-out infinite}
+.soon p{margin:0;color:#dfe3ff;font-size:15px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(8deg)}}
+
+/* "see the app" popup */
+.pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(21,19,31,.55);padding:16px}
+.pop[hidden]{display:none}
+.pop div{background:#fff;color:#15131f;border:2px solid #15131f;border-radius:16px;box-shadow:8px 8px 0 #15131f;max-width:360px;padding:28px;text-align:center}
+.pop h3{font:800 22px/1.1 "Unbounded",sans-serif;margin:0 0 8px}
+.pop p{margin:0 0 18px;color:#55536a}
+.pop button{font:inherit;font-weight:700;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid #15131f;background:var(--yel);color:#15131f;cursor:pointer}
+
+/* finale */
+.fin{position:relative;overflow:hidden;background:var(--yel);color:#15131f;text-align:center}
+.fin .wrap{position:relative}
+.fin h2{font-size:clamp(40px,9vw,104px);line-height:.95;margin:0 auto 28px;max-width:11ch}
+.fin h2 span{display:inline-block;transition:transform .2s}
+.fin h2:hover span:nth-child(odd){transform:rotate(-4deg)}
+.fin h2:hover span:nth-child(even){transform:rotate(4deg) translateY(-6px)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.links a,.links button{font:inherit;font-weight:700;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid #15131f;text-decoration:none;background:#fff;color:#15131f;box-shadow:4px 4px 0 #15131f;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.links a:hover,.links button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #15131f}
+.links .hi{background:var(--blue);color:#fff}
+#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:960px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hello{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wall{grid-template-columns:minmax(0,1fr);gap:32px}.site{--r:0deg!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="Dora-Elena Rogozea, back to top"><i aria-hidden="true">D<em></em></i></a><a href="#play">Playground</a><a href="#hi">Say hi</a></div></nav>
+
+<section class="band" id="top"><div class="wrap">
+  <div class="hello">
+    <h1>Hi, I'm <span>Dora-Elena.</span></h1>
+    <p>I build websites and mobile apps. My favourite part is the little details that make people click twice.</p>
+  </div>
+</div></section>
+
+<section class="band play" id="play"><div class="wrap">
+  <div class="phead">
+    <div><h2>Playground</h2><p class="lead">Things I've designed and built, newest first. Hover a frame to straighten it.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+  <div class="wall" id="wall"></div>
+</div></section>
+
+<section class="band fin" id="hi"><canvas id="cf" aria-hidden="true"></canvas><div class="wrap">
+  <h2><span>Let's</span> <span>build</span> <span>something</span> <span>fun</span></h2>
+  <div class="links">
+    <button class="hi" id="party">Make it rain</button>
+    <a href="https://github.com/doradua">GitHub</a>
+    <a href="https://www.linkedin.com/in/dora-elena-r-7074282b5">LinkedIn</a>
+  </div>
+</div></section>
+
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popt"><div><h3 id="popt">Almost there</h3><p>This app is still in progress. It's coming to iOS and Android soon.</p><button type="button" id="popx">Can't wait</button></div></div>
+<footer><span>© 2026 Dora-Elena Rogozea</span><span>Always a work in progress</span></footer>
+
+<script>
+{
+/* ===== PROJECTS ===== */
+const PROJECTS=[
+ {name:"Momento",url:"github.com/doradua/momento-app",note:"Cross-platform photo journal app with auth and cloud storage.",tags:["React Native","Expo","TypeScript","Firebase"],type:"App",color:"#ff5a36",look:6},
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ink='#15131f';
+
+/* drawn previews */
+const look=(k,c)=>{
+  const L=[
+   `<rect width="320" height="200" fill="#fff6ef"/><rect x="0" y="0" width="320" height="22" fill="${c}"/><circle cx="235" cy="110" r="58" fill="${c}"/><circle cx="235" cy="110" r="38" fill="#ffd23f"/><rect x="24" y="66" width="130" height="16" rx="4" fill="${ink}"/><rect x="24" y="90" width="100" height="16" rx="4" fill="${ink}"/><rect x="24" y="122" width="80" height="8" rx="4" fill="#bbb"/><rect x="24" y="146" width="70" height="24" rx="12" fill="${ink}"/>`,
+   `<rect width="320" height="200" fill="#f2f4ff"/><rect x="24" y="20" width="150" height="14" rx="4" fill="${ink}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${24+(i%3)*94}" y="${50+Math.floor(i/3)*72}" width="84" height="62" rx="8" fill="${i===1?c:i===3?'#ffd23f':'#c9cdf5'}"/>`).join('')}`,
+   `<rect width="320" height="200" fill="#effaf6"/><rect x="0" y="0" width="70" height="200" fill="${ink}"/>${[0,1,2,3].map(i=>`<rect x="18" y="${24+i*26}" width="34" height="8" rx="4" fill="#5fd6b4"/>`).join('')}${[0,1,2].map(i=>`<g transform="translate(${88+i*76} 34)"><rect width="66" height="120" rx="8" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="33" cy="42" r="22" fill="${c}"/><rect x="10" y="84" width="46" height="8" rx="4" fill="${ink}"/><rect x="10" y="100" width="26" height="8" rx="4" fill="#ff5a36"/></g>`).join('')}`,
+   `<rect width="320" height="200" fill="${ink}"/>${Array.from({length:14},(_,i)=>`<rect x="${i*24}" y="${120-((i*37)%60)}" width="16" height="${80+((i*37)%60)}" fill="${i%3?c:'#ff5a36'}"/>`).join('')}<rect x="24" y="26" width="170" height="20" rx="4" fill="#fff"/><rect x="24" y="54" width="90" height="10" rx="5" fill="#aaa"/>`,
+   `<rect width="320" height="200" fill="#e8ebff"/><rect x="110" y="16" width="100" height="168" rx="16" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="160" cy="72" r="26" fill="#ffd23f"/><path d="M134 108c0-14 14-18 22-12 4-10 26-8 26 6 10 0 12 16 0 16h-44c-8 0-8-10-4-10z" fill="${c}"/><rect x="128" y="140" width="64" height="18" rx="4" fill="${ink}"/>`,
+   `<rect width="320" height="200" fill="#fff"/><rect x="0" y="0" width="200" height="200" fill="${c}"/><circle cx="100" cy="90" r="40" fill="#ffd23f"/><path d="M0 200l70-70 50 40 40-30 40 60z" fill="${ink}"/><rect x="216" y="40" width="80" height="14" rx="4" fill="${ink}"/><rect x="216" y="64" width="64" height="8" rx="4" fill="#bbb"/><rect x="216" y="80" width="72" height="8" rx="4" fill="#bbb"/>`,
+   `<rect width="320" height="200" fill="#ffe3d9"/>${[[-12,38,30,'#3346ff','#ffd23f'],[6,118,18,'#5fd6b4','#ff5a36'],[-4,198,34,'#ff5a36','#ffd23f']].map(([r,x,y,sky,sun])=>`<g transform="translate(${x} ${y}) rotate(${r} 44 60)"><rect x="3" y="4" width="88" height="112" fill="${ink}" opacity=".25"/><rect width="88" height="112" fill="#fff" stroke="${ink}" stroke-width="2"/><rect x="8" y="8" width="72" height="72" fill="${sky}"/><circle cx="58" cy="30" r="11" fill="${sun}"/><path d="M8 80 L30 52 L46 68 L60 56 L80 80Z" fill="${ink}"/><rect x="12" y="90" width="40" height="6" rx="3" fill="${ink}"/><rect x="12" y="100" width="26" height="5" rx="2.5" fill="#bbb"/></g>`).join('')}<path d="M160 22c-6-10-22-6-18 6 2 6 18 16 18 16s16-10 18-16c4-12-12-16-18-6z" fill="#ff5a36" stroke="${ink}" stroke-width="2"/>`
+  ];
+  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${L[k%L.length]}</svg>`;
+};
+
+/* gallery */
+const types=["All",...new Set(PROJECTS.map(p=>p.type))];
+let cur="All";
+const bar=document.getElementById('bar'),wall=document.getElementById('wall');
+if(types.length<3)bar.hidden=true;
+bar.innerHTML=types.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t===cur}">${esc(t)}</button>`).join('');
+const tilt=[-1.6,1.2,-.8,1.6,-1.2,.9];
+const actions=p=>p.type==="App"
+  ?`<div class="acts"><a class="go" href="https://${esc(p.url)}">See the code →</a>${p.app?`<a class="go" href="${esc(p.app)}">See the app →</a>`:`<button class="go" type="button" data-soon="${esc(p.name)}">See the app →</button>`}</div>`
+  :`<div class="acts"><a class="go" href="https://${esc(p.url)}">Visit site →</a></div>`;
+const card=(p,i)=>`<article class="site" style="--r:${tilt[i%tilt.length]}deg;--c:${esc(p.color)}">
+  <span class="pin" aria-hidden="true"></span>
+  <div class="chrome"><b></b><b></b><b></b><span>${p.type==="App"?"Mobile app · in progress":esc(p.url)}</span></div>
+  <div class="shot">${p.img?`<img src="${esc(p.img)}" alt="Screenshot of ${esc(p.name)}" loading="lazy">`:look(p.look||0,p.color)}</div>
+  <div class="info"><h3>${esc(p.name)}</h3><p>${esc(p.note)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${actions(p)}</div>
+</article>`;
+const next=`<div class="soon"><span aria-hidden="true">+</span><h3>Next project</h3><p>Currently in the works. Check back soon.</p></div>`;
+const render=()=>{const list=PROJECTS.filter(p=>cur==="All"||p.type===cur);wall.innerHTML=list.map(card).join('')+next};
+bar.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.t;bar.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+render();
+
+/* popup */
+const pop=document.getElementById('pop');
+wall.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;document.getElementById('popt').textContent=b.dataset.soon+' is almost there';pop.hidden=false;document.getElementById('popx').focus()});
+const shut=()=>pop.hidden=true;
+document.getElementById('popx').addEventListener('click',shut);
+pop.addEventListener('click',e=>{if(e.target===pop)shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+/* confetti */
+const cv=document.getElementById('cf'),cx=cv.getContext('2d'),cols=['#3346ff','#ff5a36','#15131f','#5fd6b4','#ffffff'];
+let bits=[],raf=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cx.setTransform(d,0,0,d,0,0)};
+const step=()=>{cx.clearRect(0,0,cv.clientWidth,cv.clientHeight);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.a+=b.va;cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore()});bits=bits.filter(b=>b.y<cv.clientHeight+20);raf=bits.length?requestAnimationFrame(step):0};
+document.getElementById('party').addEventListener('click',()=>{if(still)return;size();const W=cv.clientWidth;for(let i=0;i<140;i++)bits.push({x:W/2+(Math.random()-.5)*W*.6,y:-10-Math.random()*80,vx:(Math.random()-.5)*4,vy:Math.random()*3,a:Math.random()*6,va:(Math.random()-.5)*.3,w:6+Math.random()*8,h:4+Math.random()*6,c:cols[i%cols.length]});if(!raf)raf=requestAnimationFrame(step)});
+}
+</script>
+</body>
+</html>
