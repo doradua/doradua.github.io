@@ -131,6 +131,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);display:flex;f
 {
 /* ===== PROJECTS ===== */
 const PROJECTS=[
+ {name:"Photography",url:"doradua.github.io/photography-website",code:"github.com/doradua/photography-website",note:"An animated website about how a photograph is made.",tags:["Next.js","TypeScript","Motion"],type:"Website",color:"#e8843c",look:5},
  {name:"Momento",url:"github.com/doradua/momento-app",note:"Cross-platform photo journal app with auth and cloud storage.",tags:["React Native","Expo","TypeScript","Firebase"],type:"App",color:"#ff5a36",look:6},
 ];
 
@@ -160,7 +161,7 @@ bar.innerHTML=types.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed
 const tilt=[-1.6,1.2,-.8,1.6,-1.2,.9];
 const actions=p=>p.type==="App"
   ?`<div class="acts"><a class="go" href="https://${esc(p.url)}">See the code →</a>${p.app?`<a class="go" href="${esc(p.app)}">See the app →</a>`:`<button class="go" type="button" data-soon="${esc(p.name)}">See the app →</button>`}</div>`
-  :`<div class="acts"><a class="go" href="https://${esc(p.url)}">Visit site →</a></div>`;
+  :`<div class="acts">${p.code?`<a class="go" href="https://${esc(p.code)}">See the code →</a>`:''}<a class="go" href="https://${esc(p.url)}">Visit site →</a></div>`;
 const card=(p,i)=>`<article class="site" style="--r:${tilt[i%tilt.length]}deg;--c:${esc(p.color)}">
   <span class="pin" aria-hidden="true"></span>
   <div class="chrome"><b></b><b></b><b></b><span>${p.type==="App"?"Mobile app · in progress":esc(p.url)}</span></div>
